@@ -1,0 +1,11 @@
+[build]
+  # For this repo the static site lives in the `frontend` folder.
+  publish = "frontend"
+  # No build command for plain static HTML/CSS/JS
+  command = ""
+
+[[redirects]]
+  # Redirect all requests to index.html so client-side routes work
+  from = "/*"
+  to = "/index.html"
+  status = 200
