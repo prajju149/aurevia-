@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BioSkillX | Virtual Lab Dashboard</title>
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="dashboard-page">
+
+<canvas id="bioCanvas" aria-hidden="true"></canvas>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>BioSkillX</h2>
+    <ul>
+      <li class="active"><a href="#">Dashboard</a></li>
+      <li><a href="#">Virtual Labs</a></li>
+      <li><a href="#">Assessments</a></li>
+      <li><a href="#">Certifications</a></li>
+      <li><a href="profile.html" id="profileLink">Profile</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <header class="topbar">
+      <h1>Student Dashboard</h1>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="user-info" style="text-align:right">
+          <div id="userName">Guest</div>
+          <div id="userEmail" style="font-size:0.85rem;opacity:0.85">—</div>
+        </div>
+        <span class="status">Skill Level: Beginner</span>
+        <div class="api-indicator" id="apiIndicator" title="Backend URL">API: --</div>
+      </div>
+    </header>
+
+    <!-- Lab Cards -->
+    <section class="labs">
+      <div class="lab-card">
+    <h3>Virtual Labs</h3>
+    <p>Access competency-based virtual biotech labs with backend-controlled progression.</p>
+    <a href="lab-catalog.html" class="btn primary">Go to Lab Catalog</a>
+  </div>
+
+      <div class="lab-card">
+        <h3>Fermentation</h3>
+        <p>Batch fermentation & growth kinetics</p>
+        <button>Launch Lab</button>
+      </div>
+
+      <div class="lab-card">
+        <h3>Bioinformatics</h3>
+        <p>Sequence analysis & alignment</p>
+        <button>Launch Lab</button>
+      </div>
+
+      <div class="lab-card">
+        <h3>Drug Discovery</h3>
+        <p>Target identification & screening</p>
+        <button>Launch Lab</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+<!-- back-to-top button (used by theme scripts) -->
+<button id="backToTop" aria-label="Back to top">↑</button>
+
+
+<script>
+if (!localStorage.getItem("token")) {
+  window.location.href = "login.html";
+}
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="js/bio-theme.js" defer></script>
+  <script src="js/site-shell.js" defer></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/admin-analytics.js" defer></script>
+</body>
+</html>

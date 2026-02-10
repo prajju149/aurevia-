@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Register — BioSkillX</title>
+    <link rel="stylesheet" href="css/index.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <div class="bg-animated" aria-hidden="true"></div>
+      <canvas id="bioCanvas" aria-hidden="true"></canvas>
+
+      <section class="auth-card" role="form" aria-labelledby="register-heading">
+        <h1 id="register-heading">Create an account</h1>
+        <p class="muted">Join BioSkillX — quick setup with secure auth</p>
+
+        <form id="registerForm" class="form">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+
+          <div class="field password-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" required minlength="6" />
+            <button type="button" class="toggle-pass" aria-label="Show password">👁️</button>
+          </div>
+
+          <div class="field">
+            <label for="confirm">Confirm password</label>
+            <input id="confirm" name="confirm" type="password" autocomplete="new-password" required />
+          </div>
+
+          <div class="meter" id="pwdMeter" aria-hidden="true"></div>
+
+          <div class="actions">
+            <button class="btn primary" type="submit">Create account</button>
+            <a class="btn ghost" href="login.html">Already have an account?</a>
+          </div>
+
+          <div class="feedback" id="registerFeedback" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <script src="js/auth.js"></script>
+  </body>
+</html>

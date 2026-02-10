@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Users</title>
+  <link rel="stylesheet" href="css/auth.css">
+  <style>table{width:100%;border-collapse:collapse}th,td{padding:.5rem;border-bottom:1px solid rgba(255,255,255,0.04);text-align:left}button.del{background:#ff6b6b;border:none;padding:.3rem .6rem;border-radius:6px;color:#111;cursor:pointer}</style>
+</head>
+<body>
+  <main style="padding:2rem;">
+    <h1>Users (file-based)</h1>
+    <p class="muted">Manage users stored in <code>backend/data/users.json</code> (local only).</p>
+    <div id="status" class="muted"></div>
+    <table id="usersTable"><thead><tr><th>Name</th><th>Email</th><th>Profile</th><th>Actions</th></tr></thead><tbody></tbody></table>
+  </main>
+  <script>
+    const API_BASE = location.hostname === 'localhost' ? 'http://localhost:5000' : '';
+    async function load(){
+      const s = document.getElementById('status'); s.textContent = 'Loading...';
+      try{
+        const res = await fetch(`${API_BASE}/api/admin/users`);
+        const json = await res.json();
+        const tbody = document.querySelector('#usersTable tbody'); tbody.innerHTML='';
+        if(json.users && json.users.length){
+          json.users.forEach(u=>{
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td>${u.name||''}</td><td>${u.email||''}</td><td>${JSON.stringify(u.profile||{})}</td><td><button class="del" data-email="${encodeURIComponent(u.email)}">Delete</button></td>`;
+            tbody.appendChild(tr);
+          });
+          document.querySelectorAll('button.del').forEach(b=>b.addEventListener('click',del));
+        } else {
+          tbody.innerHTML = '<tr><td colspan="4">No users found</td></tr>';
+        }
+        s.textContent = '';
+      }catch(e){ s.textContent = 'Could not load users'; }
+    }
+    async function del(e){
+      const btn = e.currentTarget; if(!confirm('Delete this user?')) return;
+      const email = decodeURIComponent(btn.dataset.email);
+      try{
+        const res = await fetch(`${API_BASE}/api/admin/users/${encodeURIComponent(email)}`,{method:'DELETE'});
+        const j = await res.json(); if(j.success) load(); else alert('Failed');
+      }catch(err){ alert('Failed'); }
+    }
+    load();
+  </script>
+</body>
+</html>

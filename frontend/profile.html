@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Profile — BioSkillX</title>
+    <link rel="stylesheet" href="css/auth.css" />
+    <link rel="stylesheet" href="css/index.css" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <section class="auth-card">
+        <h1>Complete your profile</h1>
+        <p class="muted">Fill in a few details so we can personalize your experience.</p>
+        <form id="profileForm" class="form">
+          <div class="field"><label for="fullName">Full name</label><input id="fullName" name="name" type="text" required></div>
+          <div class="field"><label for="phone">Phone</label><input id="phone" name="phone" type="tel"></div>
+          <div class="field"><label for="org">Organization</label><input id="org" name="organization" type="text"></div>
+          <div class="field"><label for="loc">Location</label><input id="loc" name="location" type="text"></div>
+          <div class="field"><label for="bio">Short bio</label><textarea id="bio" name="bio" rows="4"></textarea></div>
+          <div class="actions"><button class="btn primary" type="submit">Save profile</button><a class="btn ghost" href="dashboard.html">Skip</a></div>
+          <div class="feedback" id="profileFeedback" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+      // ensure profile.js logic runs when auth.js has loaded
+      document.addEventListener('DOMContentLoaded', () => {
+        // profile form handling is in auth.js
+      });
+    </script>
+  </body>
+</html>

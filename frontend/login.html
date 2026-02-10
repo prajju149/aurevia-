@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Login — BioSkillX</title>
+    <link rel="stylesheet" href="css/index.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body>
+    <main class="auth-page">
+      <div class="bg-animated" aria-hidden="true"></div>
+      <canvas id="bioCanvas" aria-hidden="true"></canvas>
+
+      <section class="auth-card" role="form" aria-labelledby="login-heading">
+        <h1 id="login-heading">Welcome back</h1>
+        <p class="muted">Sign in to access your dashboard</p>
+
+        <form id="loginForm" class="form">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="username" required />
+          </div>
+
+          <div class="field password-field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" />
+            <button type="button" class="toggle-pass" aria-label="Show password">show</button>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" type="submit">Sign in</button>
+            <a class="btn ghost" href="register.html">Create account</a>
+          </div>
+
+          <div class="feedback" id="loginFeedback" aria-live="polite"></div>
+        </form>
+      </section>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+  // Hide signup during MVP demo
+  const hideSignup = true;
+  if (hideSignup) {
+    const signupBtn = document.querySelector('a[href="register.html"]');
+    if (signupBtn) signupBtn.style.display = "none";
+  }
+</script>
+
+  </body>
+</html>

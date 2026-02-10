@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin Analytics | BioSkillX</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/index.css">
+  <style>
+    body{max-width:1100px;margin:2rem auto;font-family:Inter,Arial,Helvetica,sans-serif;color:#0b2030}
+    h1{margin-bottom:0.5rem}
+    label{display:block;margin-top:12px}
+    canvas{background:#fff;border-radius:8px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+    table{width:100%;border-collapse:collapse;margin-top:12px}
+    th,td{border:1px solid #e6eef6;padding:8px;text-align:left}
+    thead th{background:linear-gradient(90deg,#f3f8fb,#eef6ff)}
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+
+<h1>Admin – Lab Progression Analytics</h1>
+
+<!-- Institution Filter -->
+<label for="institutionSelect">Select Institution:</label>
+<select id="institutionSelect">
+  <option value="">All Institutions</option>
+</select>
+
+<hr>
+
+<!-- Charts -->
+<canvas id="scoreChart" width="600" height="260"></canvas>
+<br><br>
+<canvas id="labChart" width="400" height="260"></canvas>
+
+<hr>
+
+<!-- Table -->
+<table>
+  <thead>
+    <tr>
+      <th>Student</th>
+      <th>Institution</th>
+      <th>Lab</th>
+      <th>Score</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody id="rows"></tbody>
+</table>
+
+<script>
+const token = localStorage.getItem("token");
+
+async function loadInstitutions() {
+  try{
+    const res = await fetch("/api/admin/institutions", { headers: { Authorization: token } });
+    if(!res.ok) return;
+    const insts = await res.json();
+    const select = document.getElementById("institutionSelect");
+    insts.forEach(i => {
+      const opt = document.createElement('option'); opt.value = i; opt.textContent = i; select.appendChild(opt);
+    });
+  }catch(e){ console.warn('Could not load institutions',e); }
+}
+
+async function loadData(institution = "") {
+  try{
+    const url = institution
+      ? `/api/admin/progression?institution=${encodeURIComponent(institution)}`
+      : `/api/admin/progression`;
+
+    const res = await fetch(url, { headers: { Authorization: token } });
+    if(!res.ok) return;
+    const data = await res.json();
+
+    renderTable(data);
+    renderCharts(data);
+  }catch(e){ console.error(e); }
+}
+
+function renderTable(data) {
+  const tbody = document.getElementById("rows");
+  tbody.innerHTML = "";
+  data.forEach(d => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${(d.userId && d.userId.name) || d.user || '-'}</td>
+      <td>${(d.userId && d.userId.institution) || d.institution || '-'}</td>
+      <td>${d.labTitle || '-'}</td>
+      <td>${d.overallSkillScore ?? '-'}</td>
+      <td>${(d.overallSkillScore >= 70) ? 'Competent' : 'Needs Improvement'}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+let scoreChart, labChart;
+
+function renderCharts(data) {
+  const scores = data.map(d => d.overallSkillScore ?? 0);
+  const labs = {};
+
+  data.forEach(d => { labs[d.labTitle] = (labs[d.labTitle] || 0) + 1; });
+
+  if (scoreChart) scoreChart.destroy();
+  if (labChart) labChart.destroy();
+
+  const scoreCtx = document.getElementById('scoreChart');
+  scoreChart = new Chart(scoreCtx, {
+    type: 'bar',
+    data: {
+      labels: scores.map((_, i) => 'Attempt ' + (i + 1)),
+      datasets: [{ label: 'Skill Scores', data: scores, backgroundColor: 'rgba(96,165,250,0.9)' }]
+    },
+    options: { responsive:true }
+  });
+
+  const labCtx = document.getElementById('labChart');
+  labChart = new Chart(labCtx, {
+    type: 'pie',
+    data: { labels: Object.keys(labs), datasets: [{ data: Object.values(labs), backgroundColor: ['#60A5FA','#6EE7B7','#FBBF24','#FB7185','#A78BFA'] }] },
+    options: { responsive:true }
+  });
+}
+
+document.getElementById("institutionSelect").onchange = e => { loadData(e.target.value); };
+
+loadInstitutions();
+loadData();
+</script>
+
+</body>
+</html>

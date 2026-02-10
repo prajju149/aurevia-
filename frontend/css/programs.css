@@ -1,0 +1,57 @@
+/* Programs page: advanced visuals and interactions */
+.programs-page{max-width:1200px;margin:0 auto;padding:2.5rem 1.25rem}
+.programs-page .hero{margin-bottom:1.5rem;text-align:center}
+.programs-page .hero h1{font-size:2.4rem;letter-spacing:-0.5px}
+.programs-page .hero .lead{max-width:820px;margin:0 auto}
+
+/* lab card with gradient frame like TTO */
+.section.lab{position:relative;margin:22px 0;border-radius:16px;padding:12px;background:linear-gradient(90deg,var(--accent-1,#6EE7B7),var(--accent-2,#60A5FA));box-shadow:0 8px 30px rgba(2,6,23,0.45)}
+.section.lab .card-inner{background:#fff;color:#0b2030;border-radius:12px;padding:22px;min-height:120px}
+.section.lab h2{color:#072234;margin-bottom:6px}
+.section.lab p{color:#33444f;margin-bottom:10px}
+.module-list{list-style:disc;margin-left:1.2rem;padding-left:1rem}
+.module-list li{padding:6px 0;border-bottom:1px dashed rgba(2,6,23,0.04)}
+
+/* Animated card and preview */
+.card-inner{position:relative;overflow:hidden}
+.card-inner::before{content:'';position:absolute;inset:0;border-radius:12px;padding:2px;background:linear-gradient(90deg,rgba(110,231,183,0.12),rgba(96,165,250,0.12));-webkit-mask:linear-gradient(#000,#000) padding-box, linear-gradient(#000,#000) border-box;pointer-events:none;transition:transform .4s ease;transform:translateY(6px)}
+.section.lab.reveal .card-inner::before{transform:translateY(0)}
+.actions-row{display:flex;justify-content:flex-end;margin-top:8px}
+.btn.ghost{background:transparent;border:1px solid rgba(2,6,23,0.06);padding:8px 12px;border-radius:8px;cursor:pointer}
+.extra{background:linear-gradient(180deg,rgba(96,165,250,0.03),rgba(110,231,183,0.02));padding:12px;margin-top:12px;border-radius:8px;color:#082431;transition:max-height .36s ease,opacity .28s ease;padding-top:0}
+.extra[hidden]{max-height:0;opacity:0;padding-top:0;padding-bottom:0}
+.extra.open{max-height:400px;opacity:1;padding-top:12px;padding-bottom:12px}
+
+/* small-screen toggle button behavior */
+.modules-wrapper{display:block}
+.modules-toggle{display:none;margin-bottom:8px}
+@media (max-width:700px){
+	.modules-toggle{display:inline-block}
+	.module-list{display:none}
+	.modules-wrapper.open .module-list{display:block}
+}
+
+/* subtle hover and entrance reveal */
+.section.lab{transform:translateY(0);transition:transform .28s ease, box-shadow .28s ease}
+.section.lab.reveal{transform:translateY(-6px);box-shadow:0 18px 48px rgba(2,6,23,0.6)}
+
+.section.retention{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:20px;border-radius:12px;margin:22px 0}
+
+/* Role-like grid for summary blocks (optional) */
+.labs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:12px}
+.lab-summary{background:rgba(255,255,255,0.03);padding:18px;border-radius:12px}
+
+/* responsive */
+@media (max-width:1000px){
+	.labs-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:700px){
+	.programs-page{padding:1rem}
+	.labs-grid{grid-template-columns:1fr}
+	.section.lab{padding:10px}
+	.section.lab .card-inner{padding:16px}
+}
+
+/* decorative accent for headings */
+.programs-page h1::after{content:'';display:block;height:6px;width:84px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));border-radius:999px;margin:12px auto}
+

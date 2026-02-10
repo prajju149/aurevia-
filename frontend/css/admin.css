@@ -1,0 +1,9 @@
+/* Admin analytics styles */
+.admin-analytics{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:18px;border-radius:12px;margin:22px 0}
+.admin-analytics h2{color:var(--accent-1);margin-bottom:8px}
+.admin-analytics label{display:block;margin-bottom:8px}
+.charts{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0}
+.admin-table{width:100%;border-collapse:collapse;margin-top:12px;background:#fff;border-radius:8px;overflow:hidden}
+.admin-table th, .admin-table td{padding:10px;border-bottom:1px solid #f1f5f9;text-align:left}
+.admin-table thead th{background:linear-gradient(90deg, #f3f8fb, #eef6ff)}
+@media (max-width:900px){.charts{flex-direction:column}}

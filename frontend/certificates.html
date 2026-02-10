@@ -1,0 +1,13 @@
+
+<!DOCTYPE html>
+<html><body>
+<h2>Certificates</h2>
+<ul id="c"></ul>
+<script>
+fetch("http://localhost:5000/api/certificates/my",{
+headers:{"Authorization":localStorage.getItem("token")}
+}).then(r=>r.json()).then(d=>{
+d.forEach(x=>c.innerHTML+="<li>"+x.lab+" - "+x.certificateId+"</li>");
+});
+</script>
+</body></html>

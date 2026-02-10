@@ -1,0 +1,46 @@
+:root{--accent:#7c3aed;--accent-2:#06b6d4}
+/* small enhancements and modal styles used by index */
+.hero h1{font-size:2.1rem;line-height:1.15;margin-bottom:.75rem;animation:heroIn .9s ease}
+.hero p{opacity:.95;max-width:760px;margin:auto}
+.cta .btn{transition:transform .22s ease, box-shadow .22s ease}
+.cta .btn.primary:hover{transform:translateY(-6px);}
+
+@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* Modal base */
+.modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(2,6,23,0.6);z-index:60;visibility:hidden;opacity:0;transition:opacity .18s, visibility .18s}
+.modal[aria-hidden="false"]{visibility:visible;opacity:1}
+.modal-panel{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));backdrop-filter: blur(8px);padding:1.25rem;border-radius:12px;max-width:420px;width:92%;box-shadow:0 18px 50px rgba(2,6,23,0.7);position:relative}
+.modal-panel h2{margin:0 0 .35rem}
+.modal-close{position:absolute;right:10px;top:10px;border:none;background:transparent;color:var(--muted);font-size:1rem;cursor:pointer}
+
+/* small responsive tweaks */
+@media (max-width:480px){.hero h1{font-size:1.5rem;padding:0 1rem}.modal-panel{padding:1rem}}
+
+/* Fullscreen modal style for immersive forms */
+.modal[aria-hidden="false"] .modal-panel{
+	width:100vw;max-width:100vw;height:100vh;border-radius:0;padding:2.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;box-shadow:none;
+}
+.modal[aria-hidden="false"] .modal-panel h2{font-size:2rem;text-align:center}
+
+/* ensure the form inside the full-screen panel is constrained and centered */
+.modal[aria-hidden="false"] .modal-panel form{max-width:520px;width:100%;margin:0 auto}
+.modal[aria-hidden="false"] .modal-panel .field{width:100%}
+
+/* prevent body scrolling while modal is open */
+body.modal-open{overflow:hidden;height:100vh}
+
+/* Bio-themed canvas */
+#bioCanvas{position:fixed;inset:0;width:100vw;height:100vh;z-index: -1;pointer-events:none}
+.bg-animated{z-index:-2}
+
+/* DNA strand overlay inside canvas container (decorative) */
+.dna-overlay{position:fixed;right:4%;top:10%;width:160px;height:320px;opacity:0.12;z-index:0;pointer-events:none}
+
+/* Hide mobile nav toggle on desktop/larger screens */
+@media (min-width: 900px) {
+	.nav-toggle {
+		display: none !important;
+	}
+}
+

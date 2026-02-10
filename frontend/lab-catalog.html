@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Lab Catalog | BioSkillX</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/lab-catalog.css" />
+</head>
+
+<body>
+
+  <!-- Auth Guard -->
+  <script>
+    if (!localStorage.getItem("token")) {
+      window.location.href = "login.html";
+    }
+  </script>
+
+  <!-- Header -->
+  <header class="page-header">
+    <h1>Virtual Lab Catalog</h1>
+    <p>Competency-based access to industry-aligned biotech labs</p>
+  </header>
+
+  <!-- LAB PROGRAMS -->
+
+  <main class="lab-catalog">
+
+    <!-- PROGRAM 1 -->
+    <section class="program">
+      <h2>Molecular Biology Virtual Lab</h2>
+
+      <div class="lab-list">
+        <div class="lab unlocked">
+          <h3>DNA Extraction</h3>
+          <p>Foundational workflow for molecular biology experiments</p>
+          <button onclick="openLab('DNA Extraction')">Start Lab</button>
+        </div>
+
+        <div class="lab locked">
+          <h3>PCR Setup & Optimization</h3>
+          <p>Amplification workflow and parameter selection</p>
+          <button disabled>Locked</button>
+        </div>
+
+        <div class="lab locked">
+          <h3>Agarose Gel Electrophoresis</h3>
+          <p>DNA separation and result interpretation</p>
+          <button disabled>Locked</button>
+        </div>
+
+        <div class="lab locked">
+          <h3>Restriction Digestion & Cloning</h3>
+          <p>Conceptual cloning workflow simulation</p>
+          <button disabled>Locked</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAM 2 -->
+    <section class="program">
+      <h2>Bioinformatics & Computational Biology</h2>
+
+      <div class="lab-list">
+        <div class="lab locked">
+          <h3>Sequence Retrieval & BLAST</h3>
+          <p>Database-driven sequence analysis workflows</p>
+          <button disabled>Locked</button>
+        </div>
+
+        <div class="lab locked">
+          <h3>Multiple Sequence Alignment</h3>
+          <p>Comparative genomics and pattern analysis</p>
+          <button disabled>Locked</button>
+        </div>
+
+        <div class="lab locked">
+          <h3>Protein Structure Visualization</h3>
+          <p>3D structure exploration and interpretation</p>
+          <button disabled>Locked</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAM 3 -->
+    <section class="program">
+      <h2>Fermentation & Bioprocessing</h2>
+
+      <div class="lab-list">
+        <div class="lab locked">
+          <h3>Batch vs Fed-Batch Fermentation</h3>
+          <p>Process comparison and yield analysis</p>
+          <button disabled>Locked</button>
+        </div>
+
+        <div class="lab locked">
+          <h3>Bioreactor Control Simulation</h3>
+          <p>Parameter monitoring and control logic</p>
+          <button disabled>Locked</button>
+        </div>
+
+        <div class="lab locked">
+          <h3>Scale-Up Decision Making</h3>
+          <p>Industrial-scale reasoning simulation</p>
+          <button disabled>Locked</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAM 4 -->
+    <section class="program">
+      <h2>Drug Discovery & Development</h2>
+
+      <div class="lab-list">
+        <div class="lab locked">
+          <h3>Target Identification</h3>
+          <p>Drug discovery pipeline foundations</p>
+          <button disabled>Locked</button>
+        </div>
+
+        <div class="lab locked">
+          <h3>Molecular Docking (Introductory)</h3>
+          <p>Ligand–target interaction basics</p>
+          <button disabled>Locked</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAM 5 -->
+    <section class="program">
+      <h2>Lab Safety & Good Laboratory Practices</h2>
+
+      <div class="lab-list">
+        <div class="lab locked">
+          <h3>Lab Safety & Biosafety Levels</h3>
+          <p>Safety protocols and ethical practices</p>
+          <button disabled>Locked</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>BioSkillX © 2026 | Competency-driven biotech education</p>
+  </footer>
+
+  <!-- Script -->
+  <script>
+    function openLab(labName) {
+      localStorage.setItem("currentLab", labName);
+      window.location.href = "lab.html";
+    }
+  </script>
+  <script src="js/bio-theme.js" defer></script>
+
+</body>
+</html>

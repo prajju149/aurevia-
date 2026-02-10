@@ -1,0 +1,28 @@
+/* Lab page styles and animations */
+:root{--accent:#16a085;--accent-2:#60a5fa;--bg:#f7fafc}
+body{background:linear-gradient(180deg,#f8fafb,#eef2f6);font-family:Inter,system-ui,Arial;margin:0;color:#062132}
+.lab-container{max-width:980px;margin:36px auto;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,0.9),#fff);border-radius:14px;box-shadow:0 12px 40px rgba(2,12,22,0.06);position:relative;overflow:visible}
+.lab-container h1{margin:0 0 8px;font-size:1.8rem;color:var(--accent-2)}
+.lab-subtitle{color:#4b5964;margin-bottom:18px}
+.lab-step{padding:18px;border-radius:10px;background:linear-gradient(180deg,rgba(6,39,58,0.02),rgba(6,39,58,0.01));margin-bottom:12px;border:1px solid rgba(6,39,58,0.04);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.lab-step h3{margin:0;font-size:1.05rem}
+.lab-step button{background:transparent;border:1px solid rgba(6,39,58,0.12);padding:10px 14px;border-radius:8px;cursor:pointer;color:#06314a;transition:transform .18s ease, box-shadow .18s ease, background .15s}
+.lab-step button:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(6,39,58,0.06)}
+.lab-step button.selected{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#04273a;border-color:transparent;box-shadow:0 12px 30px rgba(96,165,250,0.12)}
+.submit-btn{display:block;margin:20px auto 0;padding:12px 18px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));border:none;color:#04273a;font-weight:700;cursor:pointer}
+.result-box{margin-top:18px;padding:18px;border-radius:10px;background:linear-gradient(180deg,rgba(96,165,250,0.02),rgba(255,255,255,0.6));border:1px solid rgba(96,165,250,0.06)}
+/* subtle entry animations */
+.lab-step, .submit-btn, .result-box{animation:fadeInUp .48s ease both}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Assessment-style progress bar */
+.lab-progress{height:12px;background:rgba(6,39,58,0.05);border-radius:8px;overflow:hidden;margin:14px 0}
+.lab-progress .bar{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .4s ease}
+
+/* per-step result highlighting */
+.lab-step.correct{border-color:rgba(34,197,94,0.18);box-shadow:0 8px 24px rgba(34,197,94,0.06)}
+.lab-step.incorrect{border-color:rgba(239,68,68,0.12);box-shadow:0 8px 24px rgba(239,68,68,0.04)}
+.remediation{margin-top:8px;color:#10303f;background:rgba(255,255,255,0.6);padding:10px;border-radius:8px;border:1px solid rgba(6,39,58,0.03)}
+
+/* floating decorative molecules (non-interactive) */
+.molecule{position:fixed;width:14px;height:14px;border-radius:50%;background:var(--accent);opacity:0.12;pointer-events:none;mix-blend-mode:screen}

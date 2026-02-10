@@ -1,0 +1,160 @@
+* {
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f4f6f8;
+}
+
+/* Ensure dashboard uses dark text colors (override site theme light text) */
+.main,
+.sidebar,
+.lab-card,
+.progress,
+.admin-analytics,
+.admin-table,
+.topbar {
+  color: #04273a;
+}
+.main h1, .main h2, .main h3, .lab-card h3 { color: #04273a; }
+.main p, .lab-card p, .admin-table td, .admin-table th, .sidebar li { color: #334155; }
+
+/* Dashboard-specific footer de-emphasis: keep footer but make it smaller and less prominent */
+.dashboard-page .site-footer{ 
+  padding: 6px 12px !important;
+  opacity: 0.6 !important;
+  background: linear-gradient(180deg, rgba(0,0,0,0.18), rgba(2,6,23,0.35)) !important;
+  box-shadow: none !important;
+  border-top: 1px solid rgba(0,0,0,0.06) !important;
+}
+.dashboard-page .site-footer .footer-top{ display: none !important; }
+.dashboard-page .site-footer .footer-bottom{ padding:10px 0; text-align:center; font-size:0.9rem; }
+.dashboard-page .site-footer a{ pointer-events: none; color: rgba(255,255,255,0.85); }
+
+
+.layout {
+  display: flex;
+  min-height: 100vh; /* allow footer to be placed after content instead of overlapping */
+}
+
+/* Sidebar */
+.sidebar {
+  width: 220px;
+  background: #0b3c5d;
+  color: white;
+  padding: 1.5rem;
+}
+
+/* sidebar entrance */
+.sidebar{transform:translateX(-10px);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.2,1),opacity .6s}
+.sidebar.revealed{transform:none;opacity:1}
+
+.sidebar h2 {
+  margin-bottom: 2rem;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar li {
+  margin: 1rem 0;
+  cursor: pointer;
+  opacity: 0.85;
+}
+
+.sidebar li.active {
+  font-weight: bold;
+  opacity: 1;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  padding: 2rem;
+  padding-bottom: 220px; /* reserve space so injected footer doesn't cover bottom content */
+}
+
+/* Top Bar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* topbar subtle entrance */
+.topbar{opacity:0;transform:translateY(-8px);transition:opacity .6s ease, transform .6s ease}
+.topbar.revealed{opacity:1;transform:none}
+
+.status {
+  background: #ffb703;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+/* API indicator */
+.api-indicator{background:rgba(255,255,255,0.06);padding:6px 10px;border-radius:999px;color:#dbeafe;font-size:0.85rem;border:1px solid rgba(255,255,255,0.04)}
+.api-indicator.warn{background:#ffe9e9;color:#7c0b0b;border-color:#ffb3b3}
+.api-indicator.ok{background:rgba(34,197,94,0.12);color:#d1fae5;border-color:rgba(34,197,94,0.14)}
+
+/* Labs */
+.labs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0;
+}
+
+.lab-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* reveal animations */
+.lab-card{opacity:0;transform:translateY(10px);transition:opacity .6s ease, transform .6s ease}
+.lab-card.reveal{opacity:1;transform:none}
+
+.fade-up{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s ease}
+.fade-up.reveal{opacity:1;transform:none}
+
+.lab-card button {
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: #1f7a8c;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+/* Progress */
+.progress {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 6px;
+}
+
+.progress-item {
+  margin: 1rem 0;
+}
+
+.bar {
+  background: #e0e0e0;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bar div {
+  height: 100%;
+  background: #1f7a8c;
+}
+
+/* animate progress bars */
+.bar div{width:0;transition:width 900ms cubic-bezier(.2,.9,.2,1)}
+.bar div.reveal{ /* when revealed, width set via JS to target */ }

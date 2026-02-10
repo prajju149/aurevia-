@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>DNA Extraction Lab | BioSkillX</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/lab.css" />
+</head>
+
+<body>
+
+<!-- Auth Guard -->
+<script>
+  if (!localStorage.getItem("token")) {
+    window.location.href = "login.html";
+  }
+</script>
+
+<main class="lab-container">
+  <h1>DNA Extraction Virtual Lab</h1>
+  <p class="lab-subtitle">Follow the correct experimental workflow</p>
+
+  <div class="lab-progress" aria-hidden="true">
+    <div id="labProgress" class="bar" style="width:0%"></div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="lab-step" data-step="1">
+    <h3>Step 1: Cell Lysis</h3>
+    <button onclick="selectStep(1, true, this)">Use Detergent</button>
+    <button onclick="selectStep(1, false, this)">Use Alcohol</button>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="lab-step" data-step="2">
+    <h3>Step 2: Protein Removal</h3>
+    <button onclick="selectStep(2, true, this)">Add Protease</button>
+    <button onclick="selectStep(2, false, this)">Add Salt</button>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="lab-step" data-step="3">
+    <h3>Step 3: DNA Precipitation</h3>
+    <button onclick="selectStep(3, true, this)">Add Isopropanol</button>
+    <button onclick="selectStep(3, false, this)">Add Water</button>
+  </div>
+
+  <button class="submit-btn" id="submitLabBtn">Submit Lab</button>
+
+  <!-- RESULT -->
+  <section id="result" class="result-box" style="display:none;">
+    <h2>Skill Evaluation Result</h2>
+    <p id="scoreText"></p>
+    <ul id="remediationList"></ul>
+  </section>
+</main>
+
+<script src="js/bio-theme.js" defer></script>
+<script src="js/lab.js" defer></script>
+
+</body>
+</html>
+

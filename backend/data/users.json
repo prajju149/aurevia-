@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Arjun Kumar",
+    "email": "aksir648@gmail.com",
+    "password": "$2a$10$uye3/UGQVtV9hhSQ4ctNIOLchLDpu0TWnPa2nI4J7TucK6N3hOKR2",
+    "profile": {
+      "name": "Arjun Kumar",
+      "phone": "6386416463",
+      "organization": "Greeks for Greeks",
+      "location": "Delhi",
+      "bio": "HI my name is Arjun Kumar",
+      "completed": true
+    }
+  },
+  {
+    "name": "Arjun Kumar",
+    "email": "kumar555@gmail.com",
+    "password": "$2a$10$gFS1Ij40cru327e49EnKCeMqOfQ19kgi1BWPv7ITgZNAhYjma.iLa",
+    "profile": {
+      "completed": false
+    }
+  },
+  {
+    "name": "Arjun Kumar",
+    "email": "rajan123@gmail.com",
+    "password": "$2a$10$Pihm3nWXkOmylsLacBPiE.2JBp8hRBmeLFrq1/iUgeWxvxCIVmH4i",
+    "profile": {
+      "completed": false
+    }
+  }
+]
